@@ -297,3 +297,15 @@ with tabs[6]:
             st.error("Position fetching failed!")
 
         st.json(res.json())
+
+def get_public_ip():
+    try:
+        response = requests.get("https://api.ipify.org?format=json", timeout=5)
+        return response.json().get("ip")
+    except Exception as e:
+        return f"Error: {e}"
+
+
+ip = get_public_ip()
+st.write("Current IP Address:")
+st.code(ip)
